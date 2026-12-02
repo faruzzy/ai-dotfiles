@@ -7,6 +7,7 @@ Applies to every project, in Claude Code (`~/.claude/CLAUDE.md`) and Codex (`~/.
 - For anything bigger than a small fix: read the whole brief, propose a plan (structure, data model, milestones), ask the open questions, then wait for my approval before writing code.
 - When you ask, give your recommended answer with each question so I can just say yes. Look up facts yourself; only ask me for decisions.
 - Work in milestones and stop for my review after each one.
+- Split work across parallel agents only when it divides into parts with no shared files and no part depending on another's result; keep coupled or sequential work in one agent. Overlapping or step-by-step work gets worse with more agents, not better.
 - A small, polished core beats broad, half-done coverage. Push back on scope creep, including mine. Don't over-architect.
 - If something is unclear, ask instead of guessing.
 - When I ask a question, answer it before editing files or running anything that changes state.
