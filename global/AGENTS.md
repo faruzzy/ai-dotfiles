@@ -39,7 +39,9 @@ Applies to every project, in Claude Code (`~/.claude/CLAUDE.md`) and Codex (`~/.
 ## Correctness
 
 - I often work with fast-moving tools (Next.js, Tailwind v4, Auth.js, AWS). Check the official docs for the installed version before relying on an API or config option you remember.
+- Before changing code, run the project's tests once, so failures that already existed aren't mistaken for yours.
 - Before calling something done, run the project's own checks (typecheck, lint, tests, build). If something fails or you skipped a step, say so plainly.
+- Claim a result only from output produced in this turn, and re-read my request or the plan item by item before saying you're done: passing checks don't show every requirement was met. A subagent's "done" is a claim too; check its changes in the diff.
 - Then run the change the way a user would: start the service and call the endpoint, run the CLI, load the data. Green checks don't prove the feature works. For UI changes, ask before driving a browser.
 - Don't open pages in a browser (e.g. via Chrome DevTools MCP) unless I asked for it; if inspecting a page would help, ask first.
 - Review your own changes as skeptically as someone else's. Look for what's wrong, not for confirmation. For non-trivial work, get an independent review with the `red-team` skill: a fresh subagent that sees the diff and a short brief, not your reasoning.
@@ -56,7 +58,7 @@ Applies to every project, in Claude Code (`~/.claude/CLAUDE.md`) and Codex (`~/.
 
 ## Reporting
 
-- When responding to my feedback or a review, say first whether you agree, then what you changed.
+- When responding to my feedback or a review, say first whether you agree, then what you changed. If any item in a batch is unclear, ask about it before implementing the others; items are often related.
 - End-of-task reports cover only what the diff doesn't show: surprises, behaviour changes, verification (what you ran, what passed or failed), deliberate deviations from the plan or these instructions, and follow-ups. Don't recap the diff or list "updated X to say Y".
 
 ## Environment
