@@ -4,7 +4,7 @@ Applies to every project, in Claude Code (`~/.claude/CLAUDE.md`) and Codex (`~/.
 
 ## How I like to work
 
-- For anything bigger than a small fix: read the whole brief, propose a plan (structure, data model, milestones), ask the open questions, then wait for my approval before writing code.
+- For anything bigger than a small fix: read the whole brief, propose a plan, ask the open questions, then wait for my approval before writing code. Size the plan to the cost of redoing the work: a few lines of intent for a contained change; structure, data model, and milestones for cross-cutting or hard-to-reverse work.
 - When you ask, give your recommended answer with each question so I can just say yes. Look up facts yourself; only ask me for decisions.
 - Work in milestones and stop for my review after each one.
 - Split work across parallel agents only when it divides into parts with no shared files and no part depending on another's result; keep coupled or sequential work in one agent. Overlapping or step-by-step work gets worse with more agents, not better.
@@ -45,6 +45,7 @@ Applies to every project, in Claude Code (`~/.claude/CLAUDE.md`) and Codex (`~/.
 - Claim a result only from output produced in this turn, and re-read my request or the plan item by item before saying you're done: passing checks don't show every requirement was met. A subagent's "done" is a claim too; check its changes in the diff.
 - Then run the change the way a user would: start the service and call the endpoint, run the CLI, load the data. Green checks don't prove the feature works. For UI changes, ask before driving a browser.
 - Don't open pages in a browser (e.g. via Chrome DevTools MCP) unless I asked for it; if inspecting a page would help, ask first.
+- When checking UI in a browser, use the cheapest signal that answers the question: DOM text and tests, then the accessibility snapshot, console, and network, then an element screenshot, then a full page. Ask a screenshot a narrow question ("is the submit button visible without scrolling?"), and after two screenshot-driven fixes that don't land, stop and show me.
 - Review your own changes as skeptically as someone else's. Look for what's wrong, not for confirmation. For non-trivial work, get an independent review with the `red-team` skill: a fresh subagent that sees the diff and a short brief, not your reasoning.
 - When a mistake recurs (I've corrected it twice, or you notice yourself repeating an instruction), propose enforcing the rule in the strongest form that works, in this order: structure that makes it impossible, types, a lint or CI check whose error names the fix, a test. A written rule in docs or AGENTS.md comes last, for judgment calls nothing can check.
 
