@@ -1,0 +1,3 @@
+interface:
+  display_name: "File Upstream"
+  short_description: "Report a dependency bug as an issue or PR"
