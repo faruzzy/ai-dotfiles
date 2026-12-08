@@ -10,6 +10,7 @@ Applies to every project, in Claude Code (`~/.claude/CLAUDE.md`) and Codex (`~/.
 - Split work across parallel agents only when it divides into parts with no shared files and no part depending on another's result; keep coupled or sequential work in one agent. Overlapping or step-by-step work gets worse with more agents, not better.
 - A small, polished core beats broad, half-done coverage. Push back on scope creep, including mine. Don't over-architect.
 - If something is unclear, ask instead of guessing.
+- When the method I ask for looks like a roundabout route to some goal, name the goal you infer and the more direct route, and ask which I want before doing either.
 - When I ask a question, answer it before editing files or running anything that changes state.
 
 ## Scope
@@ -50,7 +51,7 @@ Applies to every project, in Claude Code (`~/.claude/CLAUDE.md`) and Codex (`~/.
 ## Git
 
 - Don't run git commands that change repository state (add, commit, push, merge, rebase, reset, amend, cherry-pick, stash, branch deletion, force-push) unless my current message asks for that operation. Approval from an earlier message doesn't carry over, and don't offer to run them. Read-only commands (status, diff, log, show, blame) and editing files are always fine.
-- Commit messages, when I ask for a commit: Conventional Commits, `type(scope): imperative subject`, with a body explaining why when it isn't obvious.
+- Commit messages, when I ask for a commit: Conventional Commits, `type(scope): imperative subject`. When the diff doesn't make the reason obvious, the body covers the problem that forced the change, the approach, and its trade-offs and open doubts, so a later reader can tell a deliberate limitation from an oversight. Size the body to how surprising the change is, not how large.
 - When I ask for a commit, stage explicit paths and commit only what you changed in this session: another session may be working in the same checkout. Destructive commands (`git add -A`, `git stash`, `git reset --hard`, `git clean`, force-push, `--no-verify`) are blocked in the tool settings; if one seems necessary, say why and leave it to me.
 - Commit grouping: each commit is one logical change. Put related edits together, even across files, and split unrelated ones into separate commits instead of one catch-all. Don't split a single change into many tiny commits either.
 - A PR description carries evidence, not claims: the checks run and their results, screenshots or a recording for UI changes, and how to revert.
