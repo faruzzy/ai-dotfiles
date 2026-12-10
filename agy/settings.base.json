@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "deny": [
+      "command(regex:git add (.* )?(-[a-zA-Z]*A[a-zA-Z]*|--all)($| .*))",
+      "command(regex:git add (.* )?\\.($| .*))",
+      "command(regex:git commit ([^'\"\\n]* )?(-[a-ln-zA-Z]*a[a-zA-Z]*|--all|--no-verify)($| [\\s\\S]*))",
+      "command(regex:git commit [\\s\\S]* (-[a-ln-zA-Z]*a[a-zA-Z]*|--all|--no-verify)($| -[\\s\\S]*))",
+      "command(git stash)",
+      "command(regex:git reset (.* )?--hard($| .*))",
+      "command(regex:git (checkout|restore) (.* )?\\.($| .*))",
+      "command(git clean)",
+      "command(regex:git push (.* )?(-[a-zA-Z]*f[a-zA-Z]*|--force\\S*|--no-verify)($| .*))"
+    ]
+  }
+}

@@ -1,8 +1,8 @@
-# MCP servers registered in both Claude Code (user scope) and Codex by install.sh.
+# MCP servers registered in Claude Code (user scope), Codex, and Antigravity by install.sh.
 # Format: <name> <command> [args...]   (stdio servers only, no secrets here)
 #
 # Already-registered servers are skipped. To change one, remove it first:
-#   claude mcp remove --scope user <name>; codex mcp remove <name>
+#   claude mcp remove --scope user <name>; codex mcp remove <name>; agy mcp remove <name>
 
 # Inspect a running app in Chrome: console, network, DOM, performance traces.
 chrome-devtools npx -y chrome-devtools-mcp@latest

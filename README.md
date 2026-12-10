@@ -1,6 +1,6 @@
 # ai-dotfiles
 
-Personal config for Claude Code and Codex: global instructions, skills, and settings, symlinked into `~/.claude` and `~/.codex`.
+Personal config for Claude Code, Codex, and Antigravity (`agy`): global instructions, skills, and settings, symlinked into `~/.claude`, `~/.codex`, and `~/.gemini`.
 
 ```bash
 ./install.sh --dry-run   # show what would change
@@ -11,12 +11,13 @@ Personal config for Claude Code and Codex: global instructions, skills, and sett
 
 | In this repo | Installed as | How |
 |---|---|---|
-| `global/AGENTS.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` | symlink (one file for both tools) |
-| `skills/<name>/` | `~/.claude/skills/<name>`, `~/.codex/skills/<name>` | symlink per skill |
+| `global/AGENTS.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/config/AGENTS.md` | symlink (one file for all tools) |
+| `skills/<name>/` | `~/.claude/skills/<name>`, `~/.codex/skills/<name>`, `~/.gemini/config/skills/<name>` | symlink per skill |
 | `claude/settings.json` | `~/.claude/settings.json` | symlink |
 | `codex/ai-dotfiles.rules` | `~/.codex/rules/ai-dotfiles.rules` | symlink |
 | `codex/config.base.toml` | keys inside `~/.codex/config.toml` | merged, because the Codex app owns that file |
-| `mcp/servers.txt` | Claude Code (user scope) and Codex MCP config | `claude mcp add` / `codex mcp add`, skipped if already registered |
+| `agy/settings.base.json` | keys & permission lists inside `~/.gemini/antigravity-cli/settings.json` | merged, because `settings.json` holds machine-specific `trustedWorkspaces` and local approvals |
+| `mcp/servers.txt` | Claude Code (user scope), Codex, and Antigravity MCP config | `claude mcp add` / `codex mcp add` / `agy mcp add`, skipped if already registered |
 
 ## Skills
 

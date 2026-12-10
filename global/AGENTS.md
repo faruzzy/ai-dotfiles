@@ -1,6 +1,6 @@
 # Global instructions
 
-Applies to every project, in Claude Code (`~/.claude/CLAUDE.md`) and Codex (`~/.codex/AGENTS.md`). A project's own CLAUDE.md or AGENTS.md overrides anything here.
+Applies to every project, in Claude Code (`~/.claude/CLAUDE.md`), Codex (`~/.codex/AGENTS.md`), and Antigravity (`~/.gemini/config/AGENTS.md`). A project's own CLAUDE.md, AGENTS.md, or GEMINI.md overrides anything here.
 
 ## How I like to work
 
