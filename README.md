@@ -35,6 +35,7 @@ Personal config for Claude Code, Codex, and Antigravity (`agy`): global instruct
 | `shipping-and-launch` | Pre-deploy checklist, staged rollout, rollback plan |
 | `wizard` | Generate an interactive script for steps only I can do (AWS console, secrets) |
 | `red-team` | Adversarial review that questions the premise first; "ship it" is a valid verdict |
+| `accretion-bouncer` | Audit a diff for bloat (helpers, conversion passes, cleanup loops) and find the reframing that deletes it; trims on request. Idea from [paulirish/skills](https://github.com/paulirish/skills) |
 | `fallow` | TS/JS check for unused code, circular imports, duplication; `audit` after edits |
 | `socratic-tutor` | "Teach me X": diagnostic, skill map, one question at a time, until mastery; progress saved per topic |
 | `rederive` | Learn a codebase (mine or open source) by re-deriving its design decisions through Socratic questions |
