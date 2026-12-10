@@ -12,7 +12,7 @@
     "allow": [
       "Bash(cd * && git *)"
     ],
-    "deny": [
+    "ask": [
       "Bash(git add -A*)",
       "Bash(git add --all*)",
       "Bash(git add .)",
