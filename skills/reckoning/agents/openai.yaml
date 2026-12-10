@@ -1,0 +1,5 @@
+interface:
+  display_name: "Reckoning"
+  short_description: "Find the structural moves in an overgrown codebase"
+policy:
+  allow_implicit_invocation: false
