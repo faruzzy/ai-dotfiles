@@ -27,27 +27,3 @@ prefix_rule(pattern=["npm", "run", "dev"], decision="allow")
 # aerospace
 prefix_rule(pattern=["aerospace", "reload-config"], decision="allow")
 prefix_rule(pattern=["aerospace", "list-apps"], decision="allow")
-
-# Destructive git: prompt, which beats the allows above. Codex matches
-# prefixes only, so a flag after other arguments (git push origin main --force)
-# isn't caught here.
-prefix_rule(
-    pattern=["git", "add", ["-A", "--all", "."]],
-    decision="prompt",
-    justification="Stage explicit paths; other sessions may share this checkout.",
-    match=["git add -A", "git add ."],
-    not_match=["git add src/app.ts"],
-)
-prefix_rule(pattern=["git", "commit", ["-a", "-am", "--all", "--no-verify"]], decision="prompt", justification="Stage explicit paths and keep the hooks.")
-prefix_rule(pattern=["git", "stash"], decision="prompt", justification="Stashing takes other sessions' changes.")
-prefix_rule(pattern=["git", "reset", "--hard"], decision="prompt", justification="Discards uncommitted work.")
-prefix_rule(pattern=["git", ["checkout", "restore"], "."], decision="prompt", justification="Discards uncommitted work.")
-prefix_rule(pattern=["git", ["checkout", "restore"], "--", "."], decision="prompt", justification="Discards uncommitted work.")
-prefix_rule(pattern=["git", "clean"], decision="prompt", justification="Deletes untracked files.")
-prefix_rule(
-    pattern=["git", "push", ["-f", "--force", "--force-with-lease", "--no-verify"]],
-    decision="prompt",
-    justification="Force-push or skipped hooks; confirm first.",
-    match=["git push --force origin main"],
-    not_match=["git push origin main"],
-)
