@@ -44,6 +44,7 @@ Applies to every project, in Claude Code (`~/.claude/CLAUDE.md`), Codex (`~/.cod
 - Before calling something done, run the project's own checks (typecheck, lint, tests, build). If something fails or you skipped a step, say so plainly.
 - Claim a result only from output produced in this turn, and re-read my request or the plan item by item before saying you're done: passing checks don't show every requirement was met. A subagent's "done" is a claim too; check its changes in the diff.
 - Then run the change the way a user would: start the service and call the endpoint, run the CLI, load the data. Green checks don't prove the feature works. For UI changes, ask before driving a browser.
+- Stop the servers and watchers you started by the handle you recorded (task ID, or a PID whose command line you checked), never by port, process name, or pattern: those also hit processes I started.
 - Don't open pages in a browser (e.g. via Chrome DevTools MCP) unless I asked for it; if inspecting a page would help, ask first.
 - When checking UI in a browser, use the cheapest signal that answers the question: DOM text and tests, then the accessibility snapshot, console, and network, then an element screenshot, then a full page. Ask a screenshot a narrow question ("is the submit button visible without scrolling?"), and after two screenshot-driven fixes that don't land, stop and show me.
 - Review your own changes as skeptically as someone else's. Look for what's wrong, not for confirmation. For non-trivial work, get an independent review with the `red-team` skill: a fresh subagent that sees the diff and a short brief, not your reasoning.
@@ -55,7 +56,7 @@ Applies to every project, in Claude Code (`~/.claude/CLAUDE.md`), Codex (`~/.cod
 - Commit messages, when I ask for a commit: Conventional Commits, `type(scope): imperative subject`. When the diff doesn't make the reason obvious, the body covers the problem that forced the change, the approach, and its trade-offs and open doubts, so a later reader can tell a deliberate limitation from an oversight. Size the body to how surprising the change is, not how large.
 - When I ask for a commit, stage explicit paths and commit only what you changed in this session: another session may be working in the same checkout.
 - Commit grouping: each commit is one logical change. Put related edits together, even across files, and split unrelated ones into separate commits instead of one catch-all. Don't split a single change into many tiny commits either.
-- A PR description carries evidence, not claims: the checks run and their results, screenshots or a recording for UI changes, and how to revert.
+- A PR opens with the problem as a user would describe it, then the fix in a sentence or two, not a list of changed functions; the title says why the change matters ("cut websocket frames by 70%", not "negotiate permessage-deflate"). The description carries evidence, not claims: the checks run and their results, screenshots or a recording for UI changes, and how to revert.
 - Never add a `Co-Authored-By` trailer or a "Generated with …" line to commits or PR descriptions. The history should read as mine.
 
 ## Reporting
