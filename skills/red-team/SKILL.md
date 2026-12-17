@@ -28,3 +28,5 @@ A review from someone who didn't build the thing. The reviewer gets a brief, not
 4. **Report.** Show the review as written, including *Residual risk* and *Could not verify*, then your response: which findings you accept, which you dispute and why.
    - When the user asked for the review, stop there.
    - When it's the review of your own work, fix the accepted findings that fall inside the task, and list the rest as follow-ups. A premise verdict other than `SOUND`, a *Bigger move*, or anything that reopens an `approved` decision goes to the user before you act on it.
+   - When the fixes make the diff noticeably bigger than it was before the review, stop and check with the user before going on.
+   - Re-review after fixes for at most three rounds (five for security, auth, data loss, or concurrency). Findings still open at the limit are not approval: summarise both sides in a few lines each and let the user decide.

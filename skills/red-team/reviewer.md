@@ -49,7 +49,7 @@ Then **findings**, most severe first, each tagged once:
 - `NIT`: worth raising, not worth blocking on.
 - `FYI`: worth knowing, no action.
 
-Also mark `pre-existing` any finding in code the change didn't touch: it's a follow-up, never a blocker for this change. Drop anything a formatter or linter would catch, and pure style preference.
+Also mark `pre-existing` any finding in code the change didn't touch: it's a follow-up, never a blocker for this change. Drop anything a formatter or linter would catch, and pure style preference. Ask for a new test only by naming the realistic regression it would catch and why existing checks miss it; without both, it's a `NIT`.
 
 Severity is urgency, not importance. A wrong data model or an abstraction that shouldn't exist never has a triggering input; it belongs in *Premise* or *Bigger move*, where it often matters more than everything tagged below it.
 
