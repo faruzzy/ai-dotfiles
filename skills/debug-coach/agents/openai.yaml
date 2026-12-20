@@ -1,0 +1,5 @@
+interface:
+  display_name: "Debug Coach"
+  short_description: "Learn a bug's root cause through evidence and questions"
+policy:
+  allow_implicit_invocation: false
